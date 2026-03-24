@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Frill Announcements — Stylesheet
+   Matches the look of Frill's hosted announcements page.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties
+   -------------------------------------------------------------------------- */
+.frill-ann-wrap {
+	--fa-font-size:      1rem;
+	--fa-color-text:     #1a1a2e;
+	--fa-color-muted:    #6b7280;
+	--fa-color-link:     #1a1a2e;
+	--fa-color-link-hov: #4f46e5;
+	--fa-color-border:   #e5e7eb;
+	--fa-color-bg:       #ffffff;
+	--fa-color-bg-page:  #f9fafb;
+	--fa-color-badge-bg: color-mix(in srgb, var(--badge-color, #6c757d) 15%, white);
+	--fa-radius:         0.75rem;
+	--fa-shadow:         0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.07);
+	--fa-shadow-hov:     0 4px 12px 0 rgb(0 0 0 / 0.10);
+	--fa-transition:     0.18s ease;
+
+	font-family: inherit;
+	font-size: var(--fa-font-size);
+	color: var(--fa-color-text);
+	max-width: 780px;
+	margin: 0 auto;
+	padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   List
+   -------------------------------------------------------------------------- */
+.frill-ann-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Card
+   -------------------------------------------------------------------------- */
+.frill-ann-card {
+	background: var(--fa-color-bg);
+	border: 1px solid var(--fa-color-border);
+	border-radius: var(--fa-radius);
+	box-shadow: var(--fa-shadow);
+	padding: 1.5rem 1.75rem;
+	transition: box-shadow var(--fa-transition), border-color var(--fa-transition);
+}
+
+.frill-ann-card:hover {
+	box-shadow: var(--fa-shadow-hov);
+	border-color: #d1d5db;
+}
+
+/* --------------------------------------------------------------------------
+   Card meta row (date + badges)
+   -------------------------------------------------------------------------- */
+.frill-ann-card__meta {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 0.65rem;
+}
+
+.frill-ann-card__date {
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--fa-color-muted);
+	white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Category badge
+   -------------------------------------------------------------------------- */
+.frill-ann-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.25em 0.75em;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	/* Dark text ensures readability regardless of the badge accent color */
+	color: color-mix(in srgb, var(--badge-color, #6c757d) 80%, #1a1a2e);
+	background-color: var(--fa-color-badge-bg);
+	border: 1px solid color-mix(in srgb, var(--badge-color, #6c757d) 30%, transparent);
+	line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Card title
+   -------------------------------------------------------------------------- */
+.frill-ann-card__title {
+	margin: 0 0 0.6rem;
+	font-size: 1.1rem;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--fa-color-text);
+}
+
+.frill-ann-card__title a {
+	color: inherit;
+	text-decoration: none !important;
+	transition: color var(--fa-transition);
+}
+
+.frill-ann-card__title a:hover,
+.frill-ann-card__title a:focus-visible {
+	color: var(--fa-color-link-hov);
+}
+
+.frill-ann-card__title--single {
+	font-size: 1.5rem;
+	margin-bottom: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Excerpt
+   -------------------------------------------------------------------------- */
+.frill-ann-card__excerpt {
+	margin: 0 0 0.85rem;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: #374151;
+}
+
+/* --------------------------------------------------------------------------
+   Full content (single view)
+   -------------------------------------------------------------------------- */
+.frill-ann-card__content {
+	font-size: 0.9375rem;
+	line-height: 1.7;
+	color: #374151;
+}
+
+.frill-ann-card__content > * + * {
+	margin-top: 1em;
+}
+
+.frill-ann-card__content p {
+	margin: 0 0 1em;
+}
+
+.frill-ann-card__content h1,
+.frill-ann-card__content h2,
+.frill-ann-card__content h3,
+.frill-ann-card__content h4 {
+	font-weight: 700;
+	line-height: 1.3;
+	margin: 1.25em 0 0.5em;
+	color: var(--fa-color-text);
+}
+
+.frill-ann-card__content ul,
+.frill-ann-card__content ol {
+	padding-left: 1.5em;
+	margin: 0 0 1em;
+}
+
+.frill-ann-card__content li + li {
+	margin-top: 0.35em;
+}
+
+.frill-ann-card__content a {
+	color: var(--fa-color-link-hov);
+	text-decoration: underline;
+}
+
+.frill-ann-card__content img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 0.5rem;
+}
+
+.frill-ann-card__content blockquote {
+	border-left: 3px solid var(--fa-color-border);
+	margin: 1em 0;
+	padding: 0.5em 1em;
+	color: var(--fa-color-muted);
+	font-style: italic;
+}
+
+.frill-ann-card__content code {
+	background: #f3f4f6;
+	padding: 0.15em 0.4em;
+	border-radius: 0.25em;
+	font-size: 0.875em;
+}
+
+.frill-ann-card__content pre {
+	background: #f3f4f6;
+	padding: 1em 1.25em;
+	border-radius: 0.5em;
+	overflow-x: auto;
+	font-size: 0.875em;
+}
+
+/* --------------------------------------------------------------------------
+   Pagination
+   -------------------------------------------------------------------------- */
+.frill-ann-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 2rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--fa-color-border);
+}
+
+.frill-ann-pagination__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	padding: 0.45em 1em;
+	border-radius: 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-decoration: none;
+	border: 1px solid var(--fa-color-border);
+	background: var(--fa-color-bg);
+	color: var(--fa-color-text);
+	transition: background var(--fa-transition), border-color var(--fa-transition), color var(--fa-transition);
+}
+
+a.frill-ann-pagination__link:hover,
+a.frill-ann-pagination__link:focus-visible {
+	background: #f3f4f6;
+	border-color: #d1d5db;
+	color: var(--fa-color-link-hov);
+}
+
+.frill-ann-pagination__link--disabled {
+	opacity: 0.4;
+	cursor: default;
+	pointer-events: none;
+}
+
+.frill-ann-pagination__info {
+	font-size: 0.8125rem;
+	color: var(--fa-color-muted);
+	white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Single view
+   -------------------------------------------------------------------------- */
+.frill-ann-single {
+	padding-top: 0.5rem;
+}
+
+.frill-ann-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	margin-bottom: 1.5rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--fa-color-muted);
+	text-decoration: none;
+	transition: color var(--fa-transition);
+}
+
+.frill-ann-back:hover,
+.frill-ann-back:focus-visible {
+	color: var(--fa-color-link-hov);
+}
+
+.frill-ann-card--single {
+	padding: 2rem 2.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Empty state & errors
+   -------------------------------------------------------------------------- */
+.frill-ann-empty {
+	color: var(--fa-color-muted);
+	font-size: 0.9375rem;
+	text-align: center;
+	padding: 2rem 0;
+}
+
+.frill-ann-error {
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	border-radius: var(--fa-radius);
+	color: #b91c1c;
+	padding: 1rem 1.25rem;
+	font-size: 0.9375rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+	.frill-ann-card {
+		padding: 1.1rem 1.15rem;
+	}
+
+	.frill-ann-card--single {
+		padding: 1.25rem 1.15rem;
+	}
+
+	.frill-ann-card__title--single {
+		font-size: 1.25rem;
+	}
+
+	.frill-ann-pagination {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.frill-ann-pagination__info {
+		order: -1;
+		width: 100%;
+		text-align: center;
+	}
+}
